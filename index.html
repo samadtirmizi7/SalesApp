@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Booker Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Header -->
+    <div class="header">
+        <h1><i class="fas fa-chart-line"></i> Sales Booker Pro</h1>
+        <p>Professional sales tracking & recovery management</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('sales')">
+            <i class="fas fa-shopping-cart"></i> Sales
+        </button>
+        <button class="tab-btn" onclick="showTab('recovery')">
+            <i class="fas fa-undo-alt"></i> Recovery
+        </button>
+    </div>
+
+    <!-- Sales Tab -->
+    <div id="salesTab" class="tab-content">
+        <div class="form-grid">
+            <div class="form-group">
+                <i class="fas fa-calendar"></i>
+                <input type="date" id="date" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-store"></i>
+                <input type="text" id="shop" class="form-input" placeholder="Shop name" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-box"></i>
+                <input type="text" id="product" class="form-input" placeholder="Product" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-hashtag"></i>
+                <input type="number" id="qty" class="form-input" placeholder="Quantity" min="1" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-dollar-sign"></i>
+                <input type="number" id="price" class="form-input" placeholder="Price" step="0.01" min="0" required>
+            </div>
+            <button class="btn btn-primary" onclick="addEntry()">
+                <i class="fas fa-save"></i>
+                <span id="saveBtnText">Save Entry</span>
+            </button>
+        </div>
+
+        <div class="filter-group">
+            <label style="font-weight: 600; color: #333;">Filter by Month:</label>
+            <div class="month-filter">
+                <i class="fas fa-calendar-alt" style="color: #667eea;"></i>
+                <input type="month" id="monthFilter" class="form-input" style="width: 200px; padding-left: 45px;" onchange="filterMonth()">
+            </div>
+            <button class="btn btn-secondary" onclick="exportData()" style="padding: 12px 24px;">
+                <i class="fas fa-download"></i> Export CSV
+            </button>
+        </div>
+
+        <div class="summary-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalQty">0</div>
+                <div>Total Items</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalAmount">$0.00</div>
+                <div>Total Sales</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgSale">$0.00</div>
+                <div>Avg Sale Value</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-calendar"></i> Date</th>
+                        <th><i class="fas fa-store"></i> Shop</th>
+                        <th><i class="fas fa-box"></i> Product</th>
+                        <th><i class="fas fa-hashtag"></i> Qty</th>
+                        <th><i class="fas fa-dollar-sign"></i> Total</th>
+                        <th><i class="fas fa-cogs"></i> Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recovery Tab -->
+    <div id="recoveryTab" class="tab-content hidden">
+        <div class="form-grid">
+            <div class="form-group">
+                <i class="fas fa-store"></i>
+                <select id="shopSelect" class="form-select" required>
+                    <option value="">Select Shop</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-dollar-sign"></i>
+                <input type="number" id="totalAmount" class="form-input" placeholder="Total Sales" readonly>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-hand-holding-usd"></i>
+                <input type="number" id="recoveryInput" class="form-input" placeholder="Recovery Amount" step="0.01" min="0">
+            </div>
+            <div class="form-group">
+                <i class="fas fa-balance-scale"></i>
+                <input type="number" id="remaining" class="form-input" placeholder="Remaining" readonly>
+            </div>
+            <button class="btn btn-primary" onclick="saveRecovery()">
+                <i class="fas fa-save"></i> Record Recovery
+            </button>
+        </div>
+
+        <div class="summary-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalRecovered">$0.00</div>
+                <div>Total Recovered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalPending">$0.00</div>
+                <div>Total Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="recoveryRate">0%</div>
+                <div>Recovery Rate</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-store"></i> Shop</th>
+                        <th><i class="fas fa-dollar-sign"></i> Total Sales</th>
+                        <th><i class="fas fa-hand-holding-usd"></i> Recovered</th>
+                        <th><i class="fas fa-balance-scale"></i> Remaining</th>
+                        <th><i class="fas fa-percent"></i> Recovery %</th>
+                    </tr>
+                </thead>
+                <tbody id="recoveryTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
